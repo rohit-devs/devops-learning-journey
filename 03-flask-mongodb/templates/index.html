@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flask + MongoDB — Message Board</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="card">
+    <h1>Message Board</h1>
+    <p class="subtitle">Flask &middot; MongoDB Atlas &middot; JSON API</p>
+
+    <!-- Frontend form: submits via fetch() to /api/messages -->
+    <form id="message-form" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Success / error banner -->
+    <div id="banner" class="banner hidden"></div>
+
+    <h2>Stored messages</h2>
+    <ul id="messages"></ul>
+  </main>
+
+  <script>
+    const form = document.getElementById("message-form");
+    const banner = document.getElementById("banner");
+    const list = document.getElementById("messages");
+
+    function showBanner(kind, text) {
+      banner.className = "banner " + kind;
+      banner.textContent = text;
+    }
+
+    async function loadMessages() {
+      try {
+        const res = await fetch("/api/messages");
+        const payload = await res.json();
+        list.innerHTML = "";
+        if (payload.status === "success") {
+          payload.data.forEach((m) => {
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>${m.name}</strong> &lt;${m.email}&gt;<br/>${m.message}
+                            <small>${new Date(m.created_at).toLocaleString()}</small>`;
+            list.appendChild(li);
+          });
+        }
+      } catch (err) {
+        showBanner("error", "Could not load messages.");
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showBanner("", "");
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        message: form.message.value,
+      };
+      try {
+        const res = await fetch("/api/messages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const payload = await res.json();
+        if (res.status === 201 && payload.status === "success") {
+          showBanner("success", "Message saved successfully!");
+          form.reset();
+          loadMessages();
+        } else {
+          const detail = payload.errors
+            ? Object.values(payload.errors).join(" ")
+            : payload.message;
+          showBanner("error", "Error: " + detail);
+        }
+      } catch (err) {
+        showBanner("error", "Network error. Please try again.");
+      }
+    });
+
+    loadMessages();
+  </script>
+</body>
+</html>
