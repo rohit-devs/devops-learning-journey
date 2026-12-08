@@ -1,19 +1,29 @@
-# devops-learning-journey
+# DevOps Learning Journey
 
+Hands-on assignments and notes from my DevOps course, built to practise real workflows: Linux, scripting, backend apps, containers, cloud and CI/CD.
+
+## Progress
+
+| # | Topic | Status |
+|---|-------|--------|
+| 1 | Linux Basics | ✅ Done |
+| 2 | Python & Bash | ✅ Done |
+| 3 | Flask & MongoDB | ✅ Done |
+| 4 | Version Control (Git) | 🔄 In progress |
+| 5 | Docker | ⏳ Planned |
+| 6 | AWS | ⏳ Planned |
+| 7 | Kubernetes | ⏳ Planned |
+| 8 | Terraform | ⏳ Planned |
+| 9 | CI/CD pipeline | ⏳ Planned |
+
+## Structure
+
+```
 devops-learning-journey/
-├── README.md              # overview + progress table
-├── .gitignore
-├── 01-linux-basics/
-│   └── README.md
 ├── 02-python-and-bash/
-│   ├── README.md
-│   ├── scripts/
-│   └── screenshots/
 ├── 03-flask-mongodb/
-│   ├── README.md
-│   ├── app/
-│   ├── .env.example
-│   └── requirements.txt
-├── 04-version-control-git/
-├── 05-docker/
 └── ...
+```
+
+## Tools
+Linux · Bash · Python · Flask · MongoDB · Git · (Docker, AWS, Kubernetes, Terraform, GitHub Actions coming)
