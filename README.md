@@ -9,9 +9,9 @@ Hands-on assignments and notes from my DevOps course, built to practise real wor
 | 1 | Linux Basics | ✅ Done |
 | 2 | Python & Bash | ✅ Done |
 | 3 | Flask & MongoDB | ✅ Done |
-| 4 | Version Control (Git) | 🔄 In progress |
-| 5 | Docker | ⏳ Planned |
-| 6 | AWS | ⏳ Planned |
+| 4 | Version Control (Git) | ✅ Done |
+| 5 | Docker | ✅ Done |
+| 6 | AWS | 🔄 In progress |
 | 7 | Kubernetes | ⏳ Planned |
 | 8 | Terraform | ⏳ Planned |
 | 9 | CI/CD pipeline | ⏳ Planned |
@@ -22,7 +22,9 @@ Hands-on assignments and notes from my DevOps course, built to practise real wor
 devops-learning-journey/
 ├── 02-python-and-bash/
 ├── 03-flask-mongodb/
-└── ...
+├── 04-Version Control (Git)
+├── 05-Docker
+└──...
 ```
 
 ## Tools
