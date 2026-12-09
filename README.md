@@ -26,4 +26,5 @@ devops-learning-journey/
 ```
 
 ## Tools
+
 Linux · Bash · Python · Flask · MongoDB · Git · (Docker, AWS, Kubernetes, Terraform, GitHub Actions coming)
