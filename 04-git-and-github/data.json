@@ -1,0 +1,11 @@
+{
+    "project": "Git & GitHub Assignment",
+    "owner": "Rohit",
+    "version": "2.0",
+    "message": "Updated from rohit_new branch - conflict resolved",
+    "items": [
+        "itemName",
+        "itemDescription",
+        "itemID"
+    ]
+}

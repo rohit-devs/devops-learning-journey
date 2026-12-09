@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List (Docker)</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; }
+        input, textarea { display: block; width: 100%; margin: 8px 0 16px; padding: 8px; }
+        button { padding: 10px 24px; background: #1b9e77; color: #fff; border: none; cursor: pointer; }
+        #result { margin-top: 20px; white-space: pre-wrap; background: #f6f8fa; padding: 12px; }
+    </style>
+</head>
+<body>
+    <h1>To-Do List</h1>
+    <form id="todoForm">
+        <label>Item Name</label>
+        <input type="text" name="itemName" required>
+
+        <label>Item Description</label>
+        <textarea name="itemDescription" rows="3"></textarea>
+
+        <label>Item ID</label>
+        <input type="text" name="itemID">
+
+        <button type="submit">Add Item</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        // When running via Docker Compose the browser reaches the Flask backend
+        // through http://localhost:5000 (port published by compose).
+        const BACKEND_URL = "http://localhost:5000/submit_todoitem";
+
+        document.getElementById("todoForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const res = await fetch(BACKEND_URL, { method: "POST", body: formData });
+            const data = await res.json();
+            document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
